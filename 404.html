@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIST.one</title>
+    <script>
+      // SPA fallback for GitHub Pages (BrowserRouter).
+      (function () {
+        var l = window.location;
+        var parts = l.pathname.split('/').filter(Boolean);
+        // Project site: https://username.github.io/<repo>/...
+        var base = (l.hostname.endsWith('github.io') && parts.length > 0) ? '/' + parts[0] + '/' : '/';
+        var path = l.pathname + (l.search || '') + (l.hash || '');
+        sessionStorage.setItem('mist:redirect', path);
+        l.replace(base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
