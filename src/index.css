@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-slate-900 font-sans antialiased; }
+::selection { @apply bg-mist-200 text-mist-900; }
+
+.container-page { @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8; }
+.section-kicker { @apply text-sm font-semibold tracking-[.18em] uppercase text-mist-600; }
+.section-title { @apply mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900; }
+.section-lead { @apply mt-4 text-lg text-slate-600 leading-8; }
+.btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800; }
+.btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-400 hover:bg-slate-50; }
+.glass { @apply bg-white/80 backdrop-blur-xl; }
