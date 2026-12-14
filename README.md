@@ -2,7 +2,7 @@
 
 🌐 **Live website:** [Відкрити MIST](https://taemaoml-tech.github.io/mist-one/)
 
-> Посилання стане активним після успішного завершення GitHub Pages deploy (workflow `Deploy to GitHub Pages`).
+> Сайт опубліковано через GitHub Pages (гілка `gh-pages`). Якщо посилання ще не відкривається одразу — зачекайте 1–2 хвилини після деплою.
 
 Офіційний сайт екосистеми MIST (Vite + React + TypeScript + Tailwind CSS).
 
@@ -24,22 +24,34 @@ npm run preview
 
 ## Публікація на GitHub Pages
 
-Проєкт уже підготовлено до GitHub Pages:
+Сайт опубліковано:
+- Репозиторій: `https://github.com/taemaoml-tech/mist-one`
+- GitHub Pages: **Settings → Pages → Source** = `Deploy from a branch`, branch `gh-pages` / `/ (root)`
+- Публічний URL: `https://taemaoml-tech.github.io/mist-one/`
 
-- `vite.config.ts` використовує `base` з env `BASE_PATH` (для project-pages GitHub Actions передає `/<repo-name>/` автоматично).
-- `src/main.tsx` використовує `import.meta.env.BASE_URL` як `basename` для React Router.
-- `public/404.html` + скрипт у `index.html` забезпечують SPA-маршрутизацію (прямі переходи на `/products`, `/turbo` тощо).
-- Workflow: `.github/workflows/deploy.yml` (build + deploy при push у `main` або вручну).
+### Як оновити сайт (ручний деплой)
 
-### Що має зробити власник репозиторію
+```bash
+npm install
+$env:BASE_PATH="/mist-one/"   # PowerShell (для project pages)
+npm run build
+```
 
-1. Створити/відкрити GitHub репозиторій і запушити вміст папки `mist-one` у гілку `main`.
+Потім опублікуйте вміст `dist/` у гілку `gh-pages` (або замініть поточний процес на Actions).
+
+### Автодеплой (опційно, GitHub Actions)
+
+У проєкті є готовий workflow: `.github/workflows/deploy.yml` (build + deploy при push у `main`).
+Щоб увімкнути його:
+1. Додайте файл `.github/workflows/deploy.yml` у репозиторій (через GitHub web UI або push з токеном, що має scope `workflow`).
 2. У GitHub: **Settings → Pages → Build and deployment → Source** вибрати **GitHub Actions**.
-3. Дочекатися завершення workflow **Deploy to GitHub Pages** (вкладка Actions).
-4. Перевірити реальний URL (буде показаний у середовищі `github-pages` та в логах deploy).
-5. Замінити у цьому README `USERNAME` і `REPOSITORY` на реальні значення.
-6. Додати той самий URL у **GitHub → About → Website**.
-7. Якщо використовується власний домен `mist.one` (custom domain), у GitHub репозиторії задайте змінну **Settings → Secrets and variables → Actions → Variables**: `BASE_PATH` = `/` (і налаштуйте CNAME/DNS у GitHub Pages).
+3. (Для custom domain `mist.one`) задати Actions variable `BASE_PATH=/`.
+
+### SPA/роутинг
+
+- `vite.config.ts` використовує `BASE_PATH`.
+- `src/main.tsx` використовує `import.meta.env.BASE_URL` як `basename` для React Router.
+- `public/404.html` + скрипт у `index.html` забезпечують прямі переходи на `/products`, `/turbo` тощо.
 
 ### Перевірка після публікації
 
