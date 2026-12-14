@@ -2,3 +2,7 @@ node_modules
 dist
 .DS_Store
 *.log
+*.tsbuildinfo
+
+
+# workflow added separately (token scope limitation)
