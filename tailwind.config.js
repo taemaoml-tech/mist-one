@@ -4,13 +4,20 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: {
+          blue: '#0866FF',
+          cyan: '#20D4F2',
+          purple: '#812BFF',
+          dark: '#101B45',
+          gray: '#F5F7FB',
+        },
         mist: {
-          50: '#f4f7ff', 100: '#e9efff', 200: '#cddcff', 300: '#a7bfff', 400: '#7b97ff',
-          500: '#4f6dff', 600: '#3a52e6', 700: '#2f42bf', 800: '#27378f', 900: '#1a2457',
+          50: '#f5f7fb', 100: '#eef3ff', 200: '#dbe8ff', 300: '#b9d1ff', 400: '#6fa0ff',
+          500: '#0866FF', 600: '#0757d6', 700: '#0647ad', 800: '#0b3680', 900: '#101B45',
         },
         violet: {
-          50: '#f8f5ff', 100: '#efe9ff', 200: '#dccfff', 300: '#c1a8ff', 400: '#a277ff',
-          500: '#7c4dff', 600: '#6a3de6', 700: '#5530b8', 800: '#402687', 900: '#2a1857',
+          50: '#faf7ff', 100: '#f2ebff', 200: '#e3d3ff', 300: '#caa9ff', 400: '#a86bff',
+          500: '#812BFF', 600: '#6f1fe0', 700: '#5a19b8', 800: '#44158a', 900: '#2d0f5c',
         },
       },
       fontFamily: { sans: ['Inter', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'] },

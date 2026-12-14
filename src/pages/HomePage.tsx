@@ -1,100 +1,89 @@
-import { ArrowRight, Brain, FileText, MessageCircle, Play, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { ArrowRight, Brain, FileText, MessageCircle, Play, Sparkles, Shield, Cloud, BarChart3, Mail, NotebookPen, Database, BookOpen, Workflow, Users, FormInput, LayoutGrid, CheckSquare, Palette } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useI18n } from '../i18n/I18n'
+import { MistLogo, MistOfficeLogo } from '../components/Logo'
 
-function HeroArt() {
+const products = [
+  { id: 'miston', name: 'Miston', icon: MessageCircle, color: 'from-brand-blue to-brand-cyan', ua: 'Сучасний месенджер для повідомлень, дзвінків, груп і спільнот.', en: 'A modern messenger for messages, calls, groups, and communities.' },
+  { id: 'vidist', name: 'Vidist', icon: Play, color: 'from-brand-purple to-pink-500', ua: 'Соціальна мережа для публікацій, спілкування та відкриття нового.', en: 'A social network for posts, communication, and discovery.' },
+  { id: 'office', name: 'MIST Office', icon: FileText, color: 'from-brand-cyan to-brand-blue', ua: 'Офісний пакет для створення документів, таблиць, презентацій та спільної роботи.', en: 'An office suite for documents, spreadsheets, presentations, and collaboration.' },
+  { id: 'miai', name: 'miAI', icon: Brain, color: 'from-brand-purple to-brand-blue', ua: 'Штучний інтелект MIST для відповідей на запитання, творчості, навчання та роботи.', en: 'MIST AI for answers, creativity, learning, and work.' },
+]
+
+const officeApps = [
+  { icon: FileText, ua: 'MIST Write — текстові документи.', en: 'MIST Write — text documents.' },
+  { icon: LayoutGrid, ua: 'MIST Grid — електронні таблиці.', en: 'MIST Grid — spreadsheets.' },
+  { icon: Sparkles, ua: 'MIST Present — презентації.', en: 'MIST Present — presentations.' },
+  { icon: Mail, ua: 'MIST Mail — електронна пошта.', en: 'MIST Mail — email.' },
+  { icon: NotebookPen, ua: 'MIST Notes — нотатки.', en: 'MIST Notes — notes.' },
+  { icon: Cloud, ua: 'MIST Cloud — хмарне сховище.', en: 'MIST Cloud — cloud storage.' },
+  { icon: Database, ua: 'MIST Base — бази даних.', en: 'MIST Base — databases.' },
+  { icon: BookOpen, ua: 'MIST Publish — публікації.', en: 'MIST Publish — publishing.' },
+  { icon: Workflow, ua: 'MIST Diagram — діаграми та схеми.', en: 'MIST Diagram — diagrams and schemes.' },
+  { icon: Users, ua: 'MIST Connect — комунікація.', en: 'MIST Connect — communication.' },
+  { icon: FormInput, ua: 'MIST Forms — форми та опитування.', en: 'MIST Forms — forms and surveys.' },
+  { icon: LayoutGrid, ua: 'MIST Space — робочий простір.', en: 'MIST Space — workspace.' },
+  { icon: CheckSquare, ua: 'MIST Tasks — завдання.', en: 'MIST Tasks — tasks.' },
+  { icon: Palette, ua: 'MIST Studio — творчі інструменти.', en: 'MIST Studio — creative tools.' },
+  { icon: BarChart3, ua: 'MIST Analytics — аналітика.', en: 'MIST Analytics — analytics.' },
+]
+
+function HeroVisual() {
   return (
-    <svg viewBox="0 0 720 560" className="w-full h-auto" aria-hidden="true">
-      <defs>
-        <linearGradient id="h1" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#4F6DFF"/><stop offset="1" stopColor="#7C4DFF"/></linearGradient>
-        <linearGradient id="h2" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#A7BFFF"/><stop offset="1" stopColor="#DCCFFF"/></linearGradient>
-        <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
-      </defs>
-      <ellipse cx="360" cy="430" rx="250" ry="60" fill="#4F6DFF" opacity=".12" filter="url(#blur)" />
-      <g transform="translate(120 90)">
-        <rect x="0" y="40" width="320" height="220" rx="28" fill="white" stroke="#DCE5FF" />
-        <rect x="0" y="40" width="320" height="52" rx="28" fill="#F4F7FF" />
-        <rect x="0" y="68" width="320" height="24" fill="#F4F7FF" />
-        <circle cx="28" cy="66" r="6" fill="#FF7A7A"/><circle cx="46" cy="66" r="6" fill="#FFCC66"/><circle cx="64" cy="66" r="6" fill="#7BD88F"/>
-        <rect x="28" y="120" width="120" height="10" rx="5" fill="#DCE5FF" />
-        <rect x="28" y="140" width="180" height="10" rx="5" fill="#EDF1FF" />
-        <rect x="28" y="160" width="150" height="10" rx="5" fill="#EDF1FF" />
-        <rect x="28" y="196" width="96" height="36" rx="18" fill="url(#h1)" />
-        <text x="52" y="219" fill="white" fontSize="12" fontFamily="Inter, sans-serif" fontWeight="600">MIST</text>
-      </g>
-      <g transform="translate(400 60)">
-        <rect x="0" y="0" width="210" height="280" rx="30" fill="url(#h1)" />
-        <circle cx="105" cy="78" r="34" fill="white" opacity=".18" />
-        <path d="M89 82V66l16 13 16-13v16" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="42" y="150" fill="white" fontSize="22" fontFamily="Inter, sans-serif" fontWeight="700">Miston</text>
-        <text x="38" y="176" fill="white" fontSize="12" fontFamily="Inter, sans-serif" opacity=".85">Повідомлення. Дзвінки.</text>
-        <text x="56" y="194" fill="white" fontSize="12" fontFamily="Inter, sans-serif" opacity=".85">Спільноти.</text>
-        <rect x="30" y="225" width="150" height="34" rx="17" fill="white" opacity=".18" />
-        <text x="70" y="247" fill="white" fontSize="12" fontFamily="Inter, sans-serif" fontWeight="600">Відкрити</text>
-      </g>
-      <g transform="translate(70 320)">
-        <rect x="0" y="0" width="190" height="150" rx="26" fill="white" stroke="#DCE5FF" />
-        <circle cx="42" cy="42" r="20" fill="#F0E9FF" />
-        <path d="M34 42h16M42 34v16" stroke="#7C4DFF" strokeWidth="3" strokeLinecap="round" />
-        <text x="74" y="46" fill="#1a2457" fontSize="16" fontFamily="Inter, sans-serif" fontWeight="700">miAI</text>
-        <text x="24" y="86" fill="#64748b" fontSize="11" fontFamily="Inter, sans-serif">Відповіді. Ідеї. Допомога.</text>
-        <rect x="24" y="104" width="142" height="26" rx="13" fill="#F8F5FF" />
-        <circle cx="38" cy="117" r="4" fill="#7C4DFF"/><circle cx="52" cy="117" r="4" fill="#A277FF" opacity=".7"/><circle cx="66" cy="117" r="4" fill="#C1A8FF" opacity=".5"/>
-      </g>
-      <g transform="translate(500 350)">
-        <rect x="0" y="0" width="170" height="140" rx="26" fill="white" stroke="#DCE5FF" />
-        <rect x="22" y="24" width="44" height="56" rx="10" fill="#E9EFFF" />
-        <rect x="72" y="24" width="44" height="56" rx="10" fill="#F0E9FF" />
-        <rect x="122" y="24" width="26" height="56" rx="10" fill="#F4F7FF" />
-        <text x="24" y="110" fill="#1a2457" fontSize="14" fontFamily="Inter, sans-serif" fontWeight="700">MIST Office</text>
-      </g>
-      <circle cx="520" cy="470" r="58" fill="url(#h2)" opacity=".45" />
-      <circle cx="610" cy="120" r="34" fill="#7C4DFF" opacity=".12" />
-    </svg>
+    <div className="relative mx-auto aspect-square max-w-[560px] w-full">
+      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-brand-blue/20 via-brand-cyan/10 to-brand-purple/25 blur-3xl" />
+      <div className="absolute inset-[10%] rounded-[40px] border border-white/70 bg-white/60 backdrop-blur-xl shadow-soft" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="relative flex h-40 w-40 sm:h-52 sm:w-52 items-center justify-center rounded-[36px] bg-white shadow-glow border border-slate-100">
+          <MistLogo size={110} />
+        </div>
+      </div>
+      {[
+        { label: 'Miston', Icon: MessageCircle, pos: 'left-[4%] top-[14%]', c: 'from-brand-blue to-brand-cyan' },
+        { label: 'Vidist', Icon: Play, pos: 'right-[4%] top-[18%]', c: 'from-brand-purple to-pink-500' },
+        { label: 'Office', Icon: FileText, pos: 'left-[8%] bottom-[14%]', c: 'from-brand-cyan to-brand-blue' },
+        { label: 'miAI', Icon: Brain, pos: 'right-[8%] bottom-[12%]', c: 'from-brand-purple to-brand-blue' },
+      ].map((f) => (
+        <div key={f.label} className={`absolute ${f.pos} flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-card backdrop-blur`}>
+          <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${f.c} text-white`}><f.Icon size={18} /></div>
+          <span className="text-sm font-semibold text-slate-800">{f.label}</span>
+        </div>
+      ))}
+    </div>
   )
 }
 
-const products = [
-  { id: 'miston', name: 'Miston', icon: MessageCircle, color: 'from-mist-500 to-mist-700', desc: 'Сучасний месенджер для повідомлень, дзвінків, груп і спільнот.' },
-  { id: 'vidist', name: 'Vidist', icon: Play, color: 'from-violet-500 to-fuchsia-500', desc: 'Соціальна мережа для публікацій, спілкування та відкриття нового.' },
-  { id: 'office', name: 'MIST Office', icon: FileText, color: 'from-sky-500 to-mist-600', desc: 'Офісний пакет для створення документів, таблиць і презентацій.' },
-  { id: 'miai', name: 'miAI', icon: Brain, color: 'from-violet-500 to-mist-500', desc: 'Штучний інтелект MIST для відповідей, творчості, навчання та роботи.' },
-]
-
 export function HomePage() {
+  const { lang, t } = useI18n()
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-b from-mist-50 via-white to-white">
-        <div className="container-page grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
+      <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(32,212,242,0.16),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(129,43,255,0.16),_transparent_40%),linear-gradient(to_bottom,#f5f7fb,#ffffff)]">
+        <div className="container-page grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
           <div>
-            <p className="section-kicker">Екосистема MIST</p>
-            <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-              MIST — більше, ніж просто сервіси
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              Усе необхідне для спілкування, роботи, навчання та творчості — в одній екосистемі.
+            <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-brand-cyan" /> MIST Ecosystem
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/account" className="btn-primary">Почати безкоштовно <ArrowRight size={16} /></Link>
-              <Link to="/products" className="btn-secondary">Дізнатися більше</Link>
+            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-brand-dark sm:text-5xl lg:text-6xl leading-[1.08]">{t('hero.title')}</h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">{t('hero.lead')}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href="#ecosystem" className="btn-primary !bg-brand-blue hover:!bg-[#0757d6]">{t('hero.cta1')} <ArrowRight size={16} /></a>
+              <Link to="/account?mode=signup" className="btn-secondary">{t('hero.cta2')}</Link>
             </div>
             <div className="mt-10 flex flex-wrap gap-6 text-sm text-slate-500">
-              <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-mist-600" /> Один акаунт</span>
-              <span className="inline-flex items-center gap-2"><Users size={16} className="text-mist-600" /> Для людей і команд</span>
-              <span className="inline-flex items-center gap-2"><Sparkles size={16} className="text-mist-600" /> Розумні можливості</span>
+              <span className="inline-flex items-center gap-2"><Shield size={16} className="text-brand-blue" /> {lang === 'ua' ? 'Єдиний акаунт' : 'One account'}</span>
+              <span className="inline-flex items-center gap-2"><Sparkles size={16} className="text-brand-purple" /> {lang === 'ua' ? 'Сучасні продукти' : 'Modern products'}</span>
             </div>
           </div>
-          <div className="relative">
-            <HeroArt />
-          </div>
+          <HeroVisual />
         </div>
       </section>
 
-      <section className="py-20">
+      <section id="ecosystem" className="py-20 scroll-mt-24">
         <div className="container-page">
           <div className="max-w-2xl">
-            <p className="section-kicker">Продукти</p>
-            <h2 className="section-title">Створено для кожного дня</h2>
-            <p className="section-lead">Сервіси MIST працюють разом, щоб ви могли спілкуватися, створювати й розвиватися без зайвих перемикань.</p>
+            <p className="section-kicker">{t('eco.title')}</p>
+            <h2 className="section-title">{lang === 'ua' ? 'Чотири продукти. Один досвід.' : 'Four products. One experience.'}</h2>
+            <p className="section-lead">{t('eco.lead')}</p>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {products.map(p => {
@@ -102,13 +91,13 @@ export function HomePage() {
               return (
                 <div key={p.id} className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:shadow-soft">
                   <div className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${p.color} text-white`}>
-                    <Icon size={22} />
+                    {p.id === 'office' ? <MistOfficeLogo size={28} /> : <Icon size={22} />}
                   </div>
                   <h3 className="mt-5 text-xl font-bold text-slate-900">{p.name}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-600">{p.desc}</p>
-                  <Link to={`/products#${p.id}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-mist-600 hover:text-mist-700">
-                    Дізнатися більше <ArrowRight size={15} />
-                  </Link>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{lang === 'ua' ? p.ua : p.en}</p>
+                  <div className="mt-6 flex items-center gap-4">
+                    <Link to={`/products#${p.id}`} className="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-[#0757d6]">{t('common.learnMore')} <ArrowRight size={15} /></Link>
+                  </div>
                 </div>
               )
             })}
@@ -116,70 +105,98 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20">
-        <div className="container-page grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <p className="section-kicker">MIST Turbo</p>
-            <h2 className="section-title">Одна підписка для всієї екосистеми</h2>
-            <p className="section-lead">MIST Turbo відкриває розширені можливості Miston, Vidist, MIST Office та miAI в одному плані.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <div className="rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-card">
-                <div className="text-sm text-slate-500">Місяць</div>
-                <div className="mt-1 text-3xl font-bold text-slate-900">299 ₴</div>
+      <section className="bg-brand-gray py-20">
+        <div className="container-page">
+          <div className="grid gap-8 lg:grid-cols-[1fr,1.2fr] items-start">
+            <div>
+              <div className="inline-flex items-center gap-3 rounded-2xl bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                <MistOfficeLogo size={36} />
+                <span className="font-semibold text-brand-dark">MIST Office</span>
               </div>
-              <div className="rounded-2xl border border-mist-200 bg-white px-6 py-5 shadow-card ring-1 ring-mist-100">
-                <div className="inline-flex rounded-full bg-mist-100 px-2.5 py-1 text-[11px] font-semibold text-mist-700">Економія 289 ₴</div>
-                <div className="mt-2 text-sm text-slate-500">Рік</div>
-                <div className="mt-1 text-3xl font-bold text-slate-900">3 299 ₴</div>
-              </div>
+              <h2 className="mt-6 text-3xl sm:text-4xl font-bold tracking-tight text-brand-dark">{t('office.title')}</h2>
+              <p className="mt-4 text-lg leading-8 text-slate-600">{t('office.lead')}</p>
+              <Link to="/products#office" className="btn-primary !bg-brand-blue hover:!bg-[#0757d6] mt-8">{lang === 'ua' ? 'Перейти до MIST Office' : 'Go to MIST Office'} <ArrowRight size={16} /></Link>
             </div>
-            <Link to="/turbo" className="btn-primary mt-8">Оформити MIST Turbo <ArrowRight size={16} /></Link>
-          </div>
-          <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-soft">
-            <h3 className="text-lg font-semibold text-slate-900">Що входить</h3>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {['Miston Turbo', 'Vidist Turbo', 'MIST Office Turbo', 'miAI Turbo'].map(item => (
-                <div key={item} className="flex items-center gap-3 rounded-2xl bg-slate-50 px-4 py-4">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-mist-500 to-violet-500 text-white"><Sparkles size={16} /></span>
-                  <span className="text-sm font-medium text-slate-800">{item}</span>
-                </div>
-              ))}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {officeApps.map((app) => {
+                const Icon = app.icon
+                const text = lang === 'ua' ? app.ua : app.en
+                const [name, desc] = text.split(' — ')
+                return (
+                  <div key={name} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-blue/10 to-brand-purple/10 text-brand-blue"><Icon size={18} /></div>
+                      <div>
+                        <div className="text-sm font-semibold text-slate-900">{name}</div>
+                        <div className="mt-1 text-xs leading-6 text-slate-500">{desc}</div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
             </div>
-            <p className="mt-6 text-sm leading-7 text-slate-500">Один план — єдиний преміум-досвід у продуктах MIST.</p>
           </div>
         </div>
       </section>
 
       <section className="py-20">
-        <div className="container-page grid items-center gap-10 lg:grid-cols-2">
-          <div className="rounded-[32px] bg-gradient-to-br from-mist-600 to-violet-600 p-8 text-white shadow-glow sm:p-10">
+        <div className="container-page grid gap-10 lg:grid-cols-2 items-center">
+          <div className="rounded-[32px] bg-gradient-to-br from-brand-blue via-[#4a7dff] to-brand-purple p-8 sm:p-10 text-white shadow-glow">
             <p className="text-sm font-semibold tracking-[.18em] uppercase text-white/80">MIST Account</p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Один акаунт — усі можливості</h2>
-            <p className="mt-4 text-white/85 leading-8">Створіть один обліковий запис MIST і використовуйте його в Miston, Vidist, MIST Office та miAI.</p>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">{t('account.title')}</h2>
+            <p className="mt-4 text-white/85 leading-8 max-w-lg">{t('account.lead')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/account" className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100">Створити MIST Account</Link>
-              <Link to="/account" className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">Увійти в MIST Account</Link>
+              <Link to="/account?mode=signup" className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-dark hover:bg-slate-100">{t('account.create')}</Link>
+              <Link to="/account?mode=login" className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">{t('account.login')}</Link>
             </div>
           </div>
           <div>
-            <p className="section-kicker">Єдина екосистема</p>
-            <h2 className="section-title">Продукти, які працюють разом</h2>
-            <p className="section-lead">MIST створений так, щоб ваші інструменти були знайомими, пов’язаними та зручними — від повідомлення до документа, від ідеї до результату.</p>
-            <div className="mt-8 space-y-4">
-              {[
-                ['Спілкування', 'Miston і Vidist допомагають залишатися на зв’язку.'],
-                ['Робота та навчання', 'MIST Office та miAI підтримують ваші задачі й ідеї.'],
-                ['Єдиний доступ', 'MIST Account об’єднує продукти екосистеми.'],
-              ].map(([t,d]) => (
-                <div key={t} className="flex gap-4 rounded-2xl border border-slate-200 p-4">
-                  <div className="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full bg-mist-500" />
-                  <div>
-                    <div className="font-semibold text-slate-900">{t}</div>
-                    <div className="mt-1 text-sm leading-7 text-slate-600">{d}</div>
-                  </div>
-                </div>
+            <p className="section-kicker">SSO</p>
+            <h3 className="section-title">{lang === 'ua' ? 'Єдиний вхід для всієї екосистеми' : 'Single sign-on for the whole ecosystem'}</h3>
+            <p className="section-lead">{lang === 'ua' ? 'MIST Account створюється для централізованого доступу до Miston, Vidist, MIST Office та miAI. Інтеграція єдиного входу підключається на рівні серверної авторизації.' : 'MIST Account is designed for centralized access to Miston, Vidist, MIST Office, and miAI. Single sign-on is connected at the server authorization layer.'}</p>
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              {['Miston', 'Vidist', 'MIST Office', 'miAI'].map(name => (
+                <div key={name} className="rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm font-medium text-slate-800 shadow-sm">{name}</div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-brand-gray py-20">
+        <div className="container-page grid gap-10 lg:grid-cols-2 items-center">
+          <div>
+            <p className="section-kicker">MIST Turbo</p>
+            <h2 className="section-title">{t('turbo.title')}</h2>
+            <p className="section-lead">{lang === 'ua' ? 'Преміальна підписка для розширених можливостей екосистеми MIST.' : 'A premium subscription for expanded capabilities across the MIST ecosystem.'}</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <div className="rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-card"><div className="text-sm text-slate-500">{lang==='ua'?'Місяць':'Monthly'}</div><div className="mt-1 text-3xl font-bold text-slate-900">299 грн</div></div>
+              <div className="rounded-2xl border border-brand-blue/20 bg-white px-6 py-5 shadow-card ring-1 ring-brand-blue/10"><div className="text-sm text-slate-500">{lang==='ua'?'Рік':'Yearly'}</div><div className="mt-1 text-3xl font-bold text-slate-900">3299 грн</div></div>
+            </div>
+            <Link to="/turbo" className="btn-primary !bg-brand-dark hover:!bg-slate-800 mt-8">{t('turbo.cta')} <ArrowRight size={16} /></Link>
+          </div>
+          <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-soft">
+            <h3 className="text-lg font-semibold text-slate-900">{lang==='ua'?'Що включає підписка':'What the plan includes'}</h3>
+            <ul className="mt-6 space-y-4">
+              {['Miston Turbo', 'Vidist Turbo', 'MIST Office Turbo', 'miAI Turbo'].map(item => (
+                <li key={item} className="flex items-center gap-3 text-sm text-slate-700"><span className="h-8 w-8 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center"><Sparkles size={15} /></span>{item}</li>
+              ))}
+            </ul>
+            <p className="mt-6 text-xs leading-6 text-slate-500">{lang==='ua'?'Оплата буде доступна після підключення платіжного сервісу. Без підтвердженої інтеграції реальне списання не виконується.':'Payment will be available after a payment provider is connected. No real charge is made without a confirmed integration.'}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="container-page text-center max-w-3xl">
+          <p className="section-kicker">{lang==='ua'?'Про MIST':'About MIST'}</p>
+          <h2 className="section-title">{t('about.title')}</h2>
+          <p className="section-lead">{lang==='ua'?'MIST будує єдину екосистему, де технології допомагають людям спілкуватися, працювати, навчатися й творити — просто, красиво та доступно.':'MIST is building a unified ecosystem where technology helps people communicate, work, learn, and create — simply, beautifully, and accessibly.'}</p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            {['Інновації','Простота','Єдність','Доступність','Технології для кожного'].map((v, i) => {
+              const en = ['Innovation','Simplicity','Unity','Accessibility','Technology for everyone'][i]
+              return <span key={v} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700">{lang==='ua'?v:en}</span>
+            })}
           </div>
         </div>
       </section>

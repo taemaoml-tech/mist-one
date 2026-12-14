@@ -1,153 +1,133 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronDown, Menu, Search, User, X } from 'lucide-react'
-import { Logo } from './Logo'
+import { ChevronDown, Menu, Search, X, ArrowRight } from 'lucide-react'
+import { MistLogo } from './Logo'
+import { useI18n } from '../i18n/I18n'
 
-const productLinks = [
-  { to: '/products#miston', label: 'Miston', desc: 'Месенджер для спілкування' },
-  { to: '/products#vidist', label: 'Vidist', desc: 'Соціальна мережа' },
-  { to: '/products#office', label: 'MIST Office', desc: 'Документи, таблиці, презентації' },
-  { to: '/products#miai', label: 'miAI', desc: 'Штучний інтелект MIST' },
+const productItems = [
+  { id: 'miston', name: 'Miston', to: '/products#miston', desc: { ua: 'Месенджер для спілкування', en: 'Messenger for communication' } },
+  { id: 'vidist', name: 'Vidist', to: '/products#vidist', desc: { ua: 'Соціальна мережа', en: 'Social network' } },
+  { id: 'office', name: 'MIST Office', to: '/products#office', desc: { ua: 'Офісні інструменти', en: 'Office tools' } },
+  { id: 'miai', name: 'miAI', to: '/products#miai', desc: { ua: 'Штучний інтелект MIST', en: 'MIST AI assistant' } },
 ]
-const subLinks = [
-  { to: '/turbo', label: 'MIST Turbo', desc: 'Єдина підписка екосистеми' },
-  { to: '/turbo#plans', label: 'Плани', desc: 'Місячний та річний' },
-]
-
-function Dropdown({ label, items }: { label: string; items: { to: string; label: string; desc: string }[] }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <button onClick={() => setOpen(v => !v)} className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-950">
-        {label} <ChevronDown size={15} className={`transition ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && (
-        <div className="absolute left-0 top-full pt-2">
-          <div className="w-72 rounded-2xl border border-slate-200 bg-white p-2 shadow-soft">
-            {items.map(i => (
-              <Link key={i.to} to={i.to} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 hover:bg-slate-50">
-                <div className="text-sm font-semibold text-slate-900">{i.label}</div>
-                <div className="mt-0.5 text-xs text-slate-500">{i.desc}</div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
 
 export function Layout() {
+  const { lang, setLang, t } = useI18n()
   const [mobile, setMobile] = useState(false)
+  const [mega, setMega] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [q, setQ] = useState('')
   const [accountPreview, setAccountPreview] = useState(() => localStorage.getItem('mist.accountPreview') === '1')
   const loc = useLocation()
   const navigate = useNavigate()
 
-  useEffect(() => { setMobile(false); setSearchOpen(false) }, [loc.pathname, loc.hash])
+  useEffect(() => { setMobile(false); setMega(false); setSearchOpen(false) }, [loc.pathname, loc.hash])
   useEffect(() => { localStorage.setItem('mist.accountPreview', accountPreview ? '1' : '0') }, [accountPreview])
 
-  const navClass = ({ isActive }: { isActive: boolean }) => `px-3 py-2 text-sm font-medium ${isActive ? 'text-slate-950' : 'text-slate-700 hover:text-slate-950'}`
+  const nav = [
+    { label: t('nav.ecosystem'), to: '/#ecosystem' },
+    { label: t('nav.account'), to: '/account' },
+    { label: t('nav.business'), to: '/about' },
+    { label: t('nav.turbo'), to: '/turbo' },
+    { label: t('nav.about'), to: '/about' },
+    { label: t('nav.support'), to: '/support' },
+  ]
 
   return (
-    <div className="min-h-screen bg-white">
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 glass">
-        <div className="container-page flex h-16 items-center justify-between gap-4">
-          <div className="flex items-center gap-8">
-            <Link to="/" className="flex items-center gap-2.5" aria-label="MIST головна">
-              <Logo />
-              <span className="text-xl font-bold tracking-tight text-slate-900">MIST</span>
-            </Link>
-            <nav className="hidden lg:flex items-center gap-1">
-              <Dropdown label="Продукти" items={productLinks} />
-              <NavLink to="/products#miai" className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-950">ШІ</NavLink>
-              <NavLink to="/about" className={navClass}>Для бізнесу</NavLink>
-              <Dropdown label="Підписки" items={subLinks} />
-              <NavLink to="/about" className={navClass}>Про нас</NavLink>
-            </nav>
-          </div>
-          <div className="hidden md:flex items-center gap-2">
-            <button onClick={() => setSearchOpen(v => !v)} className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100" aria-label="Пошук">
-              <Search size={18} />
-            </button>
-            {accountPreview ? (
-              <button onClick={() => setAccountPreview(false)} className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-sm font-medium hover:bg-slate-50">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-mist-500 to-violet-500 text-[10px] font-bold text-white">M</span>
-                MIST Account
+    <div className="min-h-screen bg-white text-slate-900">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
+        <div className="container-page flex h-[72px] items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-3 shrink-0" aria-label="MIST home">
+            <MistLogo />
+            <span className="text-[22px] font-bold tracking-tight text-brand-dark">MIST</span>
+          </Link>
+
+          <nav className="hidden xl:flex items-center gap-1">
+            <div className="relative" onMouseEnter={() => setMega(true)} onMouseLeave={() => setMega(false)}>
+              <button onClick={() => setMega(v => !v)} className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-dark">
+                {t('nav.products')} <ChevronDown size={15} className={`transition ${mega ? 'rotate-180' : ''}`} />
               </button>
-            ) : (
-              <Link to="/account" className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-950">Увійти</Link>
-            )}
-            <Link to="/account" className="btn-primary !py-2.5">MIST Account</Link>
+              {mega && (
+                <div className="absolute left-1/2 top-full w-[680px] -translate-x-1/2 pt-3">
+                  <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-soft grid grid-cols-2 gap-2">
+                    {productItems.map(p => (
+                      <Link key={p.id} to={p.to} onClick={() => setMega(false)} className="group flex items-start gap-4 rounded-2xl p-4 hover:bg-brand-gray">
+                        <div className="mt-0.5 h-10 w-10 rounded-xl bg-gradient-to-br from-brand-blue via-brand-cyan to-brand-purple shrink-0" />
+                        <div>
+                          <div className="font-semibold text-slate-900 flex items-center gap-2">{p.name} <ArrowRight size={14} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition" /></div>
+                          <div className="mt-1 text-sm text-slate-500">{p.desc[lang]}</div>
+                        </div>
+                      </Link>
+                    ))}
+                    <Link to="/products" onClick={() => setMega(false)} className="col-span-2 rounded-2xl border border-slate-200 px-4 py-3 text-sm font-medium text-brand-blue hover:bg-brand-gray">
+                      {lang === 'ua' ? 'Переглянути всі продукти' : 'View all products'}
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+            {nav.map(item => <NavLink key={item.to + item.label} to={item.to} className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-dark">{item.label}</NavLink>)}
+          </nav>
+
+          <div className="hidden md:flex items-center gap-2">
+            <button onClick={() => setSearchOpen(v => !v)} className="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-600" aria-label="Search"><Search size={18} /></button>
+            <div className="flex items-center rounded-full border border-slate-200 p-1 text-xs font-semibold">
+              <button onClick={() => setLang('ua')} className={`px-2.5 py-1.5 rounded-full ${lang === 'ua' ? 'bg-brand-dark text-white' : 'text-slate-600'}`}>UA</button>
+              <button onClick={() => setLang('en')} className={`px-2.5 py-1.5 rounded-full ${lang === 'en' ? 'bg-brand-dark text-white' : 'text-slate-600'}`}>EN</button>
+            </div>
+            <Link to="/account" className="px-4 py-2 text-sm font-medium text-slate-700 hover:text-brand-dark">{t('nav.login')}</Link>
+            <Link to="/account?mode=signup" className="inline-flex items-center rounded-full bg-brand-blue px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0757d6] transition">{t('nav.join')}</Link>
           </div>
-          <button className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-slate-100" onClick={() => setMobile(v => !v)} aria-label="Меню">
-            {mobile ? <X size={20} /> : <Menu size={20} />}
-          </button>
+
+          <button className="xl:hidden h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-slate-100" onClick={() => setMobile(v => !v)} aria-label="Menu">{mobile ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
+
         {searchOpen && (
           <div className="border-t border-slate-200 bg-white">
             <div className="container-page py-3">
-              <form onSubmit={(e) => {
-                e.preventDefault()
-                const t = q.toLowerCase().trim()
-                if (!t) return
-                const dest = t.includes('turbo') || t.includes('підпис') ? '/turbo'
-                  : t.includes('office') || t.includes('офіс') ? '/products#office'
-                  : t.includes('vid') || t.includes('відіст') ? '/products#vidist'
-                  : t.includes('ai') || t.includes('ші') || t.includes('miаi') ? '/products#miai'
-                  : t.includes('misto') || t.includes('месен') ? '/products#miston'
-                  : t.includes('акаун') || t.includes('account') || t.includes('увій') ? '/account'
-                  : t.includes('підтрим') || t.includes('support') ? '/support'
-                  : t.includes('про') || t.includes('about') || t.includes('бізнес') ? '/about'
-                  : '/products'
-                navigate(dest)
-                setSearchOpen(false)
-                setQ('')
-              }} className="flex items-center gap-3">
+              <form onSubmit={(e) => { e.preventDefault(); const s = q.toLowerCase().trim(); if (!s) return; navigate(s.includes('office') || s.includes('офіс') ? '/products#office' : s.includes('turbo') ? '/turbo' : s.includes('account') || s.includes('акаун') || s.includes('увій') ? '/account' : s.includes('vid') ? '/products#vidist' : s.includes('ai') ? '/products#miai' : s.includes('misto') || s.includes('месен') ? '/products#miston' : s.includes('підтрим') || s.includes('support') ? '/support' : '/products'); setQ(''); setSearchOpen(false) }} className="flex items-center gap-3">
                 <Search size={18} className="text-slate-400" />
-                <input value={q} onChange={e => setQ(e.target.value)} placeholder="Пошук продуктів, підписок, підтримки..." className="w-full bg-transparent py-2 text-sm outline-none" autoFocus />
+                <input value={q} onChange={e => setQ(e.target.value)} autoFocus placeholder={lang === 'ua' ? 'Пошук продуктів, підписок, підтримки...' : 'Search products, plans, support...'} className="w-full bg-transparent py-2 text-sm outline-none" />
               </form>
             </div>
           </div>
         )}
+
         {mobile && (
-          <div className="lg:hidden border-t border-slate-200 bg-white">
+          <div className="xl:hidden border-t border-slate-200 bg-white max-h-[calc(100vh-72px)] overflow-auto">
             <div className="container-page py-4 space-y-1">
-              <NavLink to="/products" className="block rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-slate-50">Продукти</NavLink>
-              <NavLink to="/products#miai" className="block rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-slate-50">ШІ</NavLink>
-              <NavLink to="/about" className="block rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-slate-50">Для бізнесу / Про нас</NavLink>
-              <NavLink to="/turbo" className="block rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-slate-50">MIST Turbo</NavLink>
-              <NavLink to="/account" className="block rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-slate-50">MIST Account</NavLink>
-              <NavLink to="/support" className="block rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-slate-50">Підтримка</NavLink>
-              <div className="pt-2 flex gap-2">
-                <Link to="/account" className="btn-primary flex-1 !py-2.5"><User size={16} /> Увійти</Link>
+              <Link to="/products" className="block rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-slate-50">{t('nav.products')}</Link>
+              {nav.map(item => <Link key={item.to + item.label} to={item.to} className="block rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-slate-50">{item.label}</Link>)}
+              <div className="pt-3 flex items-center gap-2">
+                <button onClick={() => setLang('ua')} className={`px-3 py-2 rounded-full text-xs font-semibold border ${lang==='ua'?'bg-brand-dark text-white border-brand-dark':'border-slate-200'}`}>UA</button>
+                <button onClick={() => setLang('en')} className={`px-3 py-2 rounded-full text-xs font-semibold border ${lang==='en'?'bg-brand-dark text-white border-brand-dark':'border-slate-200'}`}>EN</button>
+              </div>
+              <div className="pt-3 grid grid-cols-2 gap-2">
+                <Link to="/account" className="btn-secondary !py-2.5">{t('nav.login')}</Link>
+                <Link to="/account?mode=signup" className="btn-primary !py-2.5 !bg-brand-blue hover:!bg-[#0757d6]">{t('nav.join')}</Link>
               </div>
             </div>
           </div>
         )}
       </header>
 
-      <main><Outlet context={{ accountPreview, setAccountPreview }} /></main>
+      <main className="pt-[72px]"><Outlet context={{ accountPreview, setAccountPreview }} /></main>
 
-      <footer className="border-t border-slate-200 bg-slate-50">
+      <footer className="border-t border-slate-200 bg-brand-gray">
         <div className="container-page py-14">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
             <div className="lg:col-span-2">
-              <div className="flex items-center gap-2.5">
-                <Logo />
-                <span className="text-xl font-bold tracking-tight">MIST</span>
-              </div>
-              <p className="mt-4 max-w-sm text-sm leading-7 text-slate-600">MIST — цифрова екосистема для спілкування, роботи, навчання та творчості. Один простір. Більше можливостей.</p>
+              <div className="flex items-center gap-3"><MistLogo /><span className="text-xl font-bold text-brand-dark">MIST</span></div>
+              <p className="mt-4 max-w-sm text-sm leading-7 text-slate-600">{lang === 'ua' ? 'Цифрова екосистема для спілкування, роботи, навчання та творчості.' : 'A digital ecosystem for communication, work, learning, and creativity.'}</p>
             </div>
-            <FooterCol title="Продукти" links={[['Miston','/products#miston'],['Vidist','/products#vidist'],['MIST Office','/products#office'],['miAI','/products#miai']]} />
-            <FooterCol title="Для користувачів" links={[['Почати безкоштовно','/account'],['Про MIST','/about'],['Підтримка','/support']]} />
-            <FooterCol title="Підписки та акаунт" links={[['MIST Turbo','/turbo'],['MIST Account','/account'],['Переваги Turbo','/turbo#plans']]} />
-            <FooterCol title="Юридична інформація" links={[['Політика конфіденційності','/privacy'],['Умови використання','/terms']]} />
+            <FooterCol title="MIST" links={[[lang==='ua'?'Про компанію':'About','/about'],[lang==='ua'?'Екосистема':'Ecosystem','/#ecosystem'],[lang==='ua'?'Новини':'News','/about']]} />
+            <FooterCol title={lang==='ua'?'Продукти':'Products'} links={[['Miston','/products#miston'],['Vidist','/products#vidist'],['MIST Office','/products#office'],['miAI','/products#miai']]} />
+            <FooterCol title={lang==='ua'?'Обліковий запис':'Account'} links={[['MIST Account','/account'],[lang==='ua'?'Увійти':'Sign in','/account'],[lang==='ua'?'Створити акаунт':'Create account','/account?mode=signup'],[lang==='ua'?'Особистий кабінет':'Profile','/account']]} />
+            <FooterCol title={lang==='ua'?'Підтримка':'Support'} links={[[lang==='ua'?'Центр допомоги':'Help center','/support'],[lang==='ua'?'Контакти':'Contacts','/support'],[lang==='ua'?'Конфіденційність':'Privacy','/privacy'],[lang==='ua'?'Умови використання':'Terms','/terms'],['MIST Turbo','/turbo']]} />
           </div>
           <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-slate-500">© {new Date().getFullYear()} MIST. Усі права захищено.</p>
-            <p className="text-sm text-slate-500">mist.one — офіційний портал екосистеми MIST</p>
+            <div className="flex items-center gap-3"><MistLogo size={28} /><p className="text-sm text-slate-500">{t('footer.rights')}</p></div>
+            <p className="text-sm text-slate-500">mist.one</p>
           </div>
         </div>
       </footer>
@@ -160,7 +140,7 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
     <div>
       <h4 className="text-sm font-semibold text-slate-900">{title}</h4>
       <ul className="mt-4 space-y-3">
-        {links.map(([label, to]) => <li key={to+label}><Link to={to} className="text-sm text-slate-600 hover:text-slate-900">{label}</Link></li>)}
+        {links.map(([label, to]) => <li key={to + label}><Link to={to} className="text-sm text-slate-600 hover:text-slate-900">{label}</Link></li>)}
       </ul>
     </div>
   )
